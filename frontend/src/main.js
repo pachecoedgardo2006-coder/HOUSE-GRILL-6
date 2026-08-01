@@ -40,13 +40,16 @@ async function router() {
     const currentHash = window.location.hash || '#estadisticas';
     const rutaPublica = esRutaPublica(currentHash);
 
-    if (currentHash === '#login' || rutaPublica) {
-        sidebar.classList.add('hidden'); // Ocultar (login y vistas públicas de cliente no llevan sidebar admin)
-        appContainer.parentElement.classList.remove('flex'); // Ajustar layout
-    } else {
-        sidebar.classList.remove('hidden'); // Mostrar
-        appContainer.parentElement.classList.add('flex'); // Restaurar layout
+    const vistaSinSidebar =
+    currentHash === '#login' || rutaPublica;
+
+    if (sidebar) {
+        sidebar.classList.toggle('hidden', vistaSinSidebar);
     }
+
+    // El menú público utiliza todo el ancho sin el padding administrativo
+    appContainer.classList.toggle('p-8', !rutaPublica);
+    appContainer.classList.toggle('p-0', rutaPublica);
 
     // Si no hay token y no intenta entrar a login NI a una ruta pública, forzar redirección.
     // El guard de JWT sigue intacto para todas las vistas admin; solo se agrega esta excepción.
@@ -74,13 +77,23 @@ async function router() {
             </div>
         `;
 
-        // 3. Ejecutar de forma asíncrona la inicialización de la vista (Axios Fetches internos)
         const renderView = await getViewLoader();
+
+        if (typeof renderView !== 'function') {
+            throw new TypeError(
+                `La ruta ${hashBase} no exporta una función de renderizado`
+            );
+        }
+
         const viewNode = await renderView();
 
-        // 4. Limpieza absoluta e inyección segura del nuevo nodo estructurado
-        appContainer.innerHTML = '';
-        appContainer.appendChild(viewNode);
+        if (!(viewNode instanceof Node)) {
+            throw new TypeError(
+                `La vista ${hashBase} no devolvió un nodo del DOM`
+            );
+        }
+
+        appContainer.replaceChildren(viewNode);
 
         // 5. Sincronizar el estado de los estilos activos de Tailwind en el Sidebar
         actualizarSidebar(currentHash);

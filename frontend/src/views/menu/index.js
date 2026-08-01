@@ -59,7 +59,20 @@ export async function renderMenu() {
         try {
             // Endpoint público: no requiere JWT. El interceptor de api.js solo adjunta el
             // header Authorization si hay token en sessionStorage; si no hay, simplemente lo omite.
-            const productos = await api.get('/productos');
+            const productos = await api.get('/productos', {
+                public: true,
+            });
+
+            if (!Array.isArray(productos)) {
+                console.error('Respuesta inesperada de /productos:', productos);
+                throw new TypeError(
+                    'El endpoint /productos debe devolver un arreglo'
+                );
+            }
+
+            const disponibles = productos.filter(
+                (producto) => Number(producto.stock) > 0
+            );
             const disponibles = productos.filter((p) => p.stock > 0);
 
             grid.innerHTML = '';
