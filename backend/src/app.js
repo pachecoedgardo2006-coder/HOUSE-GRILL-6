@@ -7,6 +7,7 @@ import inventarioRoutes from './routes/inventario.routes.js';
 import pedidosRoutes from './routes/pedidos.routes.js';
 import estadisticasRoutes from './routes/estadisticas.routes.js';
 import historialRoutes from './routes/historial.routes.js';
+import publicoRoutes from './routes/publico.routes.js';
 import { login } from './controllers/auth.controller.js';
 import { verificarToken } from './middleware/authMiddleware.js';
 
@@ -40,6 +41,11 @@ app.use((req, res, next) => {
   console.log(`[ROUTER] Intentando coincidir: ${req.method} ${req.path}`);
   next();
 });
+
+// -----------------------------------------------------------------------
+// Rutas públicas - cliente final (sin autenticación JWT)
+// -----------------------------------------------------------------------
+app.use('/api', publicoRoutes);
 
 // Creación del Router con prefijo /api
 const apiRouter = express.Router();

@@ -1,5 +1,88 @@
 import { query, getClient } from '../config/db.js';
 
+// -----------------------------------------------------------------------
+// Lógica compartida: valida stock, descuenta inventario e inserta el
+// pedido junto con su detalle, dentro de una transacción ya abierta por
+// quien llama (BEGIN/COMMIT/ROLLBACK quedan a cargo del caller).
+// Usada tanto por el flujo de administrador (crearPedido) como por el
+// flujo público de usuario final (crearPedidoUsuario).
+// -----------------------------------------------------------------------
+async function procesarPedido(client, {
+    cliente_nombre,
+    torre_bloque,
+    apartamento,
+    telefono,
+    tipo_pago,
+    paga_con,
+    observaciones,
+    items,
+    origen,
+    estado_pago
+}) {
+    let totalPedido = 0;
+    const listaDetallesVerificados = [];
+
+    // Validar stock y recopilar precios históricos
+    for (const item of items) {
+        const productoResult = await client.query('SELECT * FROM productos WHERE id = $1', [item.producto_id]);
+        const producto = productoResult.rows[0];
+
+        if (!producto) {
+            throw new Error(`El producto con ID ${item.producto_id} no existe.`);
+        }
+        if (producto.stock < item.cantidad) {
+            throw new Error(`Stock insuficiente para "${producto.nombre}". Disponibles: ${producto.stock}, solicitados: ${item.cantidad}`);
+        }
+
+        const subtotal = producto.precio * item.cantidad;
+        totalPedido += subtotal;
+
+        listaDetallesVerificados.push({
+            producto_id: producto.id,
+            cantidad: item.cantidad,
+            precio_historico: producto.precio
+        });
+
+        // Descontar stock automáticamente
+        await client.query('UPDATE productos SET stock = stock - $1 WHERE id = $2', [item.cantidad, producto.id]);
+    }
+
+    // Lógica de cálculo matemático del cambio/vuelto
+    let montoPagaCon = 0;
+    let montoCambio = 0;
+
+    if (tipo_pago === 'Efectivo') {
+        montoPagaCon = paga_con || totalPedido;
+        if (montoPagaCon < totalPedido) {
+            throw new Error(`El dinero en efectivo recibido (${montoPagaCon}) es menor al total del pedido (${totalPedido}).`);
+        }
+        montoCambio = montoPagaCon - totalPedido;
+    } else {
+        // Transferencia electrónica / Pago en línea
+        montoPagaCon = totalPedido;
+        montoCambio = 0;
+    }
+
+    const resultadoPedido = await client.query(
+        `INSERT INTO pedidos (cliente_nombre, torre_bloque, apartamento, telefono, total, estado, tipo_pago, paga_con, cambio, observaciones, origen, estado_pago) 
+         VALUES ($1, $2, $3, $4, $5, 'Pendiente', $6, $7, $8, $9, $10, $11) RETURNING id`,
+        [cliente_nombre, torre_bloque, apartamento, telefono, totalPedido, tipo_pago, montoPagaCon, montoCambio, observaciones, origen, estado_pago]
+    );
+
+    const pedidoId = resultadoPedido.rows[0].id;
+
+    // Insertar desglose del pedido
+    for (const detalle of listaDetallesVerificados) {
+        await client.query(
+            `INSERT INTO detalle_pedidos (pedido_id, producto_id, cantidad, precio_historico) 
+             VALUES ($1, $2, $3, $4)`,
+            [pedidoId, detalle.producto_id, detalle.cantidad, detalle.precio_historico]
+        );
+    }
+
+    return { pedidoId, totalPedido, montoCambio };
+}
+
 export const crearPedido = async (req, res) => {
     let { 
         cliente_nombre, 
@@ -28,68 +111,18 @@ export const crearPedido = async (req, res) => {
     try {
         await client.query('BEGIN');
 
-        let totalPedido = 0;
-        const listaDetallesVerificados = [];
-
-        // Validar stock y recopilar precios históricos
-        for (const item of items) {
-            const productoResult = await client.query('SELECT * FROM productos WHERE id = $1', [item.producto_id]);
-            const producto = productoResult.rows[0];
-
-            if (!producto) {
-                throw new Error(`El producto con ID ${item.producto_id} no existe.`);
-            }
-            if (producto.stock < item.cantidad) {
-                throw new Error(`Stock insuficiente para "${producto.nombre}". Disponibles: ${producto.stock}, solicitados: ${item.cantidad}`);
-            }
-
-            const subtotal = producto.precio * item.cantidad;
-            totalPedido += subtotal;
-
-            listaDetallesVerificados.push({
-                producto_id: producto.id,
-                cantidad: item.cantidad,
-                precio_historico: producto.precio
-            });
-
-            // Descontar stock automáticamente
-            await client.query('UPDATE productos SET stock = stock - $1 WHERE id = $2', [item.cantidad, producto.id]);
-        }
-
-        // Lógica de cálculo matemático del cambio/vuelto
-        let montoPagaCon = 0;
-        let montoCambio = 0;
-
-        if (tipo_pago === 'Efectivo') {
-            montoPagaCon = paga_con || totalPedido; 
-            if (montoPagaCon < totalPedido) {
-                throw new Error(`El dinero en efectivo recibido (${montoPagaCon}) es menor al total del pedido (${totalPedido}).`);
-            }
-            montoCambio = montoPagaCon - totalPedido;
-        } else {
-            // Transferencia electrónica
-            montoPagaCon = totalPedido;
-            montoCambio = 0;
-        }
-
-        // Insertar cabecera con datos residenciales ya estandarizados en MAYÚSCULAS
-        // (fecha queda a cargo del DEFAULT CURRENT_TIMESTAMP de la tabla)
-        const resultadoPedido = await client.query(
-            `INSERT INTO pedidos (cliente_nombre, torre_bloque, apartamento, telefono, total, estado, tipo_pago, paga_con, cambio, observaciones) 
-             VALUES ($1, $2, $3, $4, $5, 'Pendiente', $6, $7, $8, $9) RETURNING id`,
-            [cliente_nombre, torre_bloque, apartamento, telefono, totalPedido, tipo_pago, montoPagaCon, montoCambio, observaciones]
-        );
-
-        const pedidoId = resultadoPedido.rows[0].id;
-
-        // Insertar desglose del pedido
-        for (const detalle of listaDetallesVerificados) {
-            await client.query(
-                `INSERT INTO detalle_pedidos (pedido_id, producto_id, cantidad, precio_historico) 
-                 VALUES ($1, $2, $3, $4)`,
-                [pedidoId, detalle.producto_id, detalle.cantidad, detalle.precio_historico]
-            );
-        }
+        const { pedidoId, totalPedido, montoCambio } = await procesarPedido(client, {
+            cliente_nombre,
+            torre_bloque,
+            apartamento,
+            telefono,
+            tipo_pago,
+            paga_con,
+            observaciones,
+            items,
+            origen: 'admin',
+            estado_pago: 'pagado'
+        });
 
         await client.query('COMMIT');
 
@@ -108,9 +141,62 @@ export const crearPedido = async (req, res) => {
     }
 };
 
+// -----------------------------------------------------------------------
+// Endpoint público (sin JWT): pedido creado por el usuario final desde la
+// app de cliente. No maneja efectivo ni "paga_con": el pago se resuelve
+// aparte (módulo de pagos, en desarrollo por otro dev). Aquí solo se deja
+// el pedido registrado como 'Pago en línea' / 'pendiente' hasta que ese
+// módulo confirme el pago.
+// -----------------------------------------------------------------------
+export const crearPedidoUsuario = async (req, res) => {
+    let { cliente_nombre, torre_bloque, apartamento, telefono, items } = req.body;
+
+    if (cliente_nombre) cliente_nombre = cliente_nombre.trim().toUpperCase();
+    if (torre_bloque) torre_bloque = torre_bloque.trim().toUpperCase();
+    if (apartamento) apartamento = apartamento.trim().toUpperCase();
+
+    if (!cliente_nombre || !torre_bloque || !apartamento || !telefono || !items || items.length === 0) {
+        return res.status(400).json({ error: 'Información del residente o productos incompletos.' });
+    }
+
+    const client = await getClient();
+
+    try {
+        await client.query('BEGIN');
+
+        const { pedidoId, totalPedido } = await procesarPedido(client, {
+            cliente_nombre,
+            torre_bloque,
+            apartamento,
+            telefono,
+            tipo_pago: 'Pago en línea',
+            paga_con: null,
+            observaciones: null,
+            items,
+            origen: 'usuario',
+            estado_pago: 'pendiente'
+        });
+
+        await client.query('COMMIT');
+
+        res.status(201).json({
+            mensaje: 'Pedido recibido exitosamente',
+            pedido_id: pedidoId,
+            total: totalPedido
+        });
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+        res.status(400).json({ error: error.message });
+    } finally {
+        client.release();
+    }
+};
+
 export const listarPedidos = async (req, res) => {
     try {
         // 🛠️ FILTRADO ATÓMICO: Solo traemos las órdenes que están en proceso en la cocina/reparto
+        // (No filtra por origen: los pedidos de usuario final aparecen mezclados con los de admin)
         const resultadoPedidos = await query(`
             SELECT * FROM pedidos 
             WHERE estado IN ('Pendiente', 'En preparación') 
