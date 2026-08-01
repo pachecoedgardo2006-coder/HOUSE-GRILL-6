@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .env
+*.key
 
 # Archivos de compilación de Vite en el frontend
 frontend/dist/

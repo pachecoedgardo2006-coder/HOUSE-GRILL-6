@@ -8,6 +8,7 @@ import pedidosRoutes from './routes/pedidos.routes.js';
 import estadisticasRoutes from './routes/estadisticas.routes.js';
 import historialRoutes from './routes/historial.routes.js';
 import publicoRoutes from './routes/publico.routes.js';
+import pagosRoutes from './routes/pagos.routes.js';
 import { login } from './controllers/auth.controller.js';
 import { verificarToken } from './middleware/authMiddleware.js';
 
@@ -46,6 +47,11 @@ app.use((req, res, next) => {
 // Rutas públicas - cliente final (sin autenticación JWT)
 // -----------------------------------------------------------------------
 app.use('/api', publicoRoutes);
+
+// -----------------------------------------------------------------------
+// Rutas de pagos - públicas, sin autenticación JWT
+// -----------------------------------------------------------------------
+app.use('/api/pagos', pagosRoutes);
 
 // Creación del Router con prefijo /api
 const apiRouter = express.Router();
