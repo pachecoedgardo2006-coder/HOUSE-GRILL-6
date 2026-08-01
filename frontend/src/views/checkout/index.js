@@ -126,15 +126,32 @@ export async function renderCheckout() {
 
         try {
             // 1. Crear el pedido del cliente final (endpoint público, distinto del /pedidos interno de admin)
-            const resultadoPedido = await api.post('/pedidos/usuario', payload);
+            const resultadoPedido = await api.post(
+                '/pedidos/usuario',
+                payload,
+                { public: true }
+            );
+
             const pedidoId = resultadoPedido.pedido_id;
 
-            // 2. Iniciar el proceso de pago con el pedido recién creado
-            const resultadoPago = await api.post('/pagos/iniciar', { pedido_id: pedidoId });
+            if (!pedidoId) {
+                throw new Error('El backend no devolvió el ID del pedido.');
+            }
 
-            // 3. Vaciar el carrito local y redirigir a la pasarela de pago
+            // 2. Iniciar el proceso de pago Interledger
+            const resultadoPago = await api.post(
+                '/pagos/iniciar',
+                { pedido_id: pedidoId },
+                { public: true }
+            );
+
+            if (!resultadoPago?.redirectUrl) {
+                throw new Error('Interledger no devolvió una URL de autorización.');
+            }
+
+            // 3. Vaciar el carrito y abrir la autorización del test wallet
             vaciarCarrito();
-            window.location.href = resultadoPago.redirectUrl;
+            window.location.assign(resultadoPago.redirectUrl);
         } catch (error) {
             const msgError = error.response?.data?.error || 'No pudimos procesar tu pedido. Intenta de nuevo.';
             showToast(msgError, 'error');

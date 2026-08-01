@@ -73,7 +73,6 @@ export async function renderMenu() {
             const disponibles = productos.filter(
                 (producto) => Number(producto.stock) > 0
             );
-            const disponibles = productos.filter((p) => p.stock > 0);
 
             grid.innerHTML = '';
 
