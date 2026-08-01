@@ -5,8 +5,26 @@ const routes = {
     '#estadisticas': () => import('./views/estadisticas/index.js').then(m => m.renderEstadisticas),
     '#pedidos': () => import('./views/pedidos/index.js').then(m => m.renderPedidos),
     '#inventario': () => import('./views/inventario/index.js').then(m => m.renderInventario),
-    '#historial': () => import('./views/historial/index.js').then(m => m.renderHistorial)
+    '#historial': () => import('./views/historial/index.js').then(m => m.renderHistorial),
+    // Vistas públicas de cliente final (sin JWT, sin sidebar admin)
+    '#/menu': () => import('./views/menu/index.js').then(m => m.renderMenu),
+    '#/carrito': () => import('./views/carrito/index.js').then(m => m.renderCarrito),
+    '#/checkout': () => import('./views/checkout/index.js').then(m => m.renderCheckout),
+    '#/confirmacion': () => import('./views/confirmacion/index.js').then(m => m.renderConfirmacion)
 };
+
+// Rutas públicas de cliente final: el guard de JWT y el sidebar admin las excluyen explícitamente.
+// No se toca ni se debilita la protección existente para las vistas admin (#pedidos, #inventario, etc.)
+const RUTAS_PUBLICAS = ['#/menu', '#/carrito', '#/checkout', '#/confirmacion'];
+
+/**
+ * Determina si un hash corresponde a una ruta pública, ignorando cualquier query string
+ * que venga anexado (ej. "#/confirmacion?estado=pagado" -> "#/confirmacion").
+ */
+function esRutaPublica(hash) {
+    const hashBase = hash.split('?')[0];
+    return RUTAS_PUBLICAS.includes(hashBase);
+}
 
 /**
  * Orquestador de navegación asíncrona SPA con soporte de URL (Hash)
@@ -20,17 +38,19 @@ async function router() {
     // 1. Obtener el token y la ruta actual
     const token = sessionStorage.getItem('token');
     const currentHash = window.location.hash || '#estadisticas';
+    const rutaPublica = esRutaPublica(currentHash);
 
-    if (currentHash === '#login') {
-        sidebar.classList.add('hidden'); // Ocultar
+    if (currentHash === '#login' || rutaPublica) {
+        sidebar.classList.add('hidden'); // Ocultar (login y vistas públicas de cliente no llevan sidebar admin)
         appContainer.parentElement.classList.remove('flex'); // Ajustar layout
     } else {
         sidebar.classList.remove('hidden'); // Mostrar
         appContainer.parentElement.classList.add('flex'); // Restaurar layout
     }
 
-    // Si no hay token y no intenta entrar a login, forzar redirección
-    if (!token && currentHash !== '#login') {
+    // Si no hay token y no intenta entrar a login NI a una ruta pública, forzar redirección.
+    // El guard de JWT sigue intacto para todas las vistas admin; solo se agrega esta excepción.
+    if (!token && currentHash !== '#login' && !rutaPublica) {
         window.location.hash = '#login';
         return;
     }
@@ -42,7 +62,9 @@ async function router() {
     }
     
     // 2. Obtener la vista correspondiente o usar estadísticas como fallback seguro
-    const getViewLoader = routes[currentHash] || routes['#estadisticas'];
+    // (hashBase permite resolver rutas públicas con query string, ej. #/confirmacion?estado=pagado)
+    const hashBase = currentHash.split('?')[0];
+    const getViewLoader = routes[hashBase] || routes['#estadisticas'];
 
     try {
         // Renderizamos un esqueleto de carga temporal rápido y limpio en el DOM principal
