@@ -5,36 +5,46 @@ import { FormInventario } from './modules/FormInventario.js';
 
 export async function renderInventario() {
     const container = document.createElement('div');
-    container.className = 'p-6 space-y-8 bg-slate-950 text-slate-100 min-h-screen px-4';
+    container.className = 'p-6 sm:p-8 space-y-8 min-h-screen text-slate-100 relative z-10 max-w-7xl mx-auto';
 
     container.innerHTML = `
-        <header class="border-b border-slate-900 pb-4 flex justify-between items-center">
+        <!-- HEADER DE SECCIÓN -->
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-white/5 gap-4">
             <div>
-                <h1 class="text-3xl font-black tracking-tighter text-white uppercase">Auditoría de Inventario</h1>
-                <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">Control atómico de unidades de insumos y platos del restaurante.</p>
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_12px_#a56abd]"></span>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-sans">Auditoría de Inventario</h1>
+                </div>
+                <p class="text-xs text-slate-400 mt-1 font-medium tracking-wide">Control atómico de unidades de insumos y platos del restaurante.</p>
+            </div>
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-950/40 border border-purple-500/20 text-purple-300 text-xs font-semibold backdrop-blur-md">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                <span>Gestión de Stock</span>
             </div>
         </header>
 
-        <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
-            <!-- Tabla Dinámica (Izquierda) -->
-            <div class="xl:col-span-3 bg-slate-950 border border-slate-900 rounded-none p-6 shadow-2xl overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="border-b border-slate-900 text-xs text-slate-400 font-black uppercase tracking-widest bg-slate-900/40">
-                            <th class="py-3 px-4">ID</th>
-                            <th class="py-3 px-4">Nombre / Plato</th>
-                            <th class="py-3 px-4">Descripción</th>
-                            <th class="py-3 px-4">Precio Base</th>
-                            <th class="py-3 px-4">Stock Disponible</th>
-                            <th class="py-3 px-4 text-right">Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-productos-body" class="divide-y divide-slate-900 text-sm"></tbody>
-                </table>
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-8 items-start">
+            <!-- TABLA DINÁMICA (IZQUIERDA) -->
+            <div class="xl:col-span-3 glass-panel rounded-3xl p-6 shadow-2xl border border-white/10 overflow-hidden backdrop-blur-xl bg-slate-950/40">
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-[11px] text-purple-300 font-bold uppercase tracking-wider bg-white/2">
+                                <th class="py-3.5 px-4 rounded-l-xl">ID</th>
+                                <th class="py-3.5 px-4">Nombre / Plato</th>
+                                <th class="py-3.5 px-4">Descripción</th>
+                                <th class="py-3.5 px-4">Precio Base</th>
+                                <th class="py-3.5 px-4">Stock Disponible</th>
+                                <th class="py-3.5 px-4 text-right rounded-r-xl">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos-body" class="divide-y divide-white/5 text-sm"></tbody>
+                    </table>
+                </div>
             </div>
 
-            <!-- Slot donde se inyectará el Formulario Modular (Derecha) -->
-            <div id="form-slot-inventario"></div>
+            <!-- SLOT DEL FORMULARIO MODULAR (DERECHA) -->
+            <div id="form-slot-inventario" class="w-full"></div>
         </div>
     `;
 
@@ -75,7 +85,12 @@ export async function renderInventario() {
             if (productos.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="text-center py-8 text-slate-500 text-xs uppercase font-black tracking-widest">No hay productos en inventario.</td>
+                        <td colspan="6" class="text-center py-12 text-slate-500 text-xs uppercase font-bold tracking-widest">
+                            <div class="flex flex-col items-center justify-center gap-2">
+                                <svg class="w-8 h-8 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
+                                <span>No hay productos registrados en inventario.</span>
+                            </div>
+                        </td>
                     </tr>
                 `;
                 return;

@@ -3,23 +3,37 @@ import { getItems, getTotal, actualizarCantidad, eliminarItem, suscribir } from 
 
 export async function renderCarrito() {
     const container = document.createElement('div');
-    container.className = 'min-h-screen bg-slate-950';
+    container.className = 'min-h-screen relative z-10';
     container.appendChild(PublicHeader({ activo: 'carrito' }));
 
     const main = document.createElement('main');
-    main.className = 'max-w-3xl mx-auto px-4 py-8 space-y-6';
+    main.className = 'max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6';
     main.innerHTML = `
-        <header class="border-b border-slate-900 pb-4">
-            <h1 class="text-3xl font-black tracking-tighter text-white uppercase">Tu Carrito</h1>
+        <header class="glass-panel p-6 md:p-8 rounded-3xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div>
+                <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-300 bg-purple-500/10 border border-purple-500/20 rounded-full inline-block mb-2">Tu Pedido</span>
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-transparent uppercase bg-linear-to-r from-white via-slate-100 to-purple-200 bg-clip-text">Tu Carrito</h1>
+                <p class="text-xs md:text-sm text-slate-400 mt-1 font-medium">
+                    Revisa tus productos seleccionados antes de confirmar la orden.
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#/menu" class="glass-panel px-4 py-2 rounded-2xl flex items-center gap-2 border border-white/10 text-xs font-semibold text-purple-300 hover:text-white hover:border-purple-500/30 transition-all">
+                    <span>←</span> Seguir pidiendo
+                </a>
+            </div>
         </header>
+
         <div id="lista-items" class="space-y-3"></div>
-        <div id="pie-carrito" class="border-t border-slate-900 pt-4 space-y-3">
-            <div class="flex justify-between items-center">
-                <span class="font-black text-slate-300 uppercase tracking-wider">Total:</span>
-                <span id="total-carrito" class="text-2xl font-black text-amber-400">$0.00</span>
+
+        <div id="pie-carrito" class="glass-panel p-6 rounded-3xl border border-white/10 space-y-5">
+            <div class="flex justify-between items-center pb-2 border-b border-white/10">
+                <span class="font-bold text-slate-300 uppercase tracking-wider text-xs">Total del Pedido:</span>
+                <span id="total-carrito" class="text-2xl font-black text-transparent bg-clip-text bg-linear-to-r from-purple-200 via-purple-300 to-white">$0.00</span>
             </div>
             <button id="btn-checkout" type="button"
-                class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-none text-xs uppercase tracking-widest transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                class="w-full btn-purple-primary py-4 text-xs font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-purple-900/40">
                 Ir a Pagar
             </button>
         </div>
@@ -38,8 +52,12 @@ export async function renderCarrito() {
         if (items.length === 0) {
             piePagina.classList.add('hidden');
             lista.innerHTML = `
-                <div class="text-center py-16 border-2 border-dashed border-slate-900 text-slate-600 text-xs uppercase font-black tracking-widest">
-                    Tu carrito está vacío. <a href="#/menu" class="text-red-500 hover:underline">Ver el menú</a>
+                <div class="glass-panel text-center py-16 rounded-3xl border border-dashed border-white/10 text-slate-400 text-xs uppercase font-bold tracking-widest space-y-3">
+                    <div class="text-3xl opacity-60">🛒</div>
+                    <p>Tu carrito está vacío.</p>
+                    <a href="#/menu" class="inline-block mt-2 text-purple-300 hover:text-purple-200 underline font-semibold normal-case text-sm">
+                        Explorar el menú y agregar productos
+                    </a>
                 </div>
             `;
             return;
@@ -49,17 +67,17 @@ export async function renderCarrito() {
 
         items.forEach((item) => {
             const fila = document.createElement('div');
-            fila.className = 'bg-slate-900/40 border border-slate-900 p-4 flex items-center justify-between gap-3';
+            fila.className = 'glass-card border border-white/10 p-4 rounded-2xl flex items-center justify-between gap-4 hover:border-purple-500/30 transition-all';
             fila.innerHTML = `
                 <div class="min-w-0 flex-1">
-                    <p class="text-sm font-black text-white uppercase truncate">${item.nombre}</p>
-                    <p class="text-xs text-red-500 font-bold">$${item.precio.toFixed(2)} c/u</p>
+                    <p class="text-sm font-bold text-white uppercase tracking-tight truncate">${item.nombre}</p>
+                    <p class="text-xs text-purple-300 font-semibold mt-0.5">$${item.precio.toFixed(2)} c/u</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button data-accion="restar" class="h-8 w-8 bg-slate-800 hover:bg-slate-700 text-white font-black cursor-pointer">−</button>
-                    <span class="w-8 text-center font-mono font-bold text-amber-400">${item.cantidad}</span>
-                    <button data-accion="sumar" class="h-8 w-8 bg-slate-800 hover:bg-slate-700 text-white font-black cursor-pointer">+</button>
-                    <button data-accion="eliminar" class="ml-2 text-slate-500 hover:text-red-500 font-bold cursor-pointer">✕</button>
+                    <button data-accion="restar" class="h-8 w-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black text-xs transition-colors cursor-pointer flex items-center justify-center">−</button>
+                    <span class="w-8 text-center font-mono font-bold text-purple-200 text-sm">${item.cantidad}</span>
+                    <button data-accion="sumar" class="h-8 w-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black text-xs transition-colors cursor-pointer flex items-center justify-center">+</button>
+                    <button data-accion="eliminar" class="ml-2 text-slate-500 hover:text-rose-400 font-bold transition-colors cursor-pointer p-1 text-sm" title="Eliminar del carrito">✕</button>
                 </div>
             `;
             fila.querySelector('[data-accion="restar"]').addEventListener('click', () =>

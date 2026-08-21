@@ -11,25 +11,28 @@ export function CarritoFlotante() {
 
     wrapper.innerHTML = `
         <button id="btn-carrito-flotante" type="button"
-            class="pointer-events-auto fixed bottom-6 right-6 bg-red-600 hover:bg-red-500 text-white rounded-full h-14 w-14 shadow-2xl shadow-red-950/40 flex items-center justify-center text-2xl transition-all active:scale-95 cursor-pointer">
+            class="pointer-events-auto fixed bottom-6 right-6 btn-purple-primary h-14 w-14 rounded-2xl shadow-xl shadow-purple-950/50 flex items-center justify-center text-xl transition-all hover:scale-105 active:scale-95 cursor-pointer z-40 border border-purple-400/30">
             🛒
-            <span id="badge-carrito" class="hidden absolute -top-1 -right-1 bg-mostaza-caliente text-slate-950 text-[10px] font-black rounded-full h-5 w-5 items-center justify-center"></span>
+            <span id="badge-carrito" class="flex absolute -top-2 -right-2 bg-linear-to-r from-purple-500 to-indigo-500 text-white text-[10px] font-black rounded-full h-5 w-5 items-center justify-center shadow-lg border border-white/20"></span>
         </button>
 
         <aside id="panel-carrito"
-            class="pointer-events-auto fixed top-0 right-0 h-full w-full sm:w-96 bg-slate-950 border-l border-slate-900 shadow-2xl translate-x-full transition-transform duration-300 z-50 flex flex-col">
-            <div class="p-4 border-b border-slate-900 flex items-center justify-between">
-                <h2 class="text-sm font-black text-white uppercase tracking-widest">Tu Carrito</h2>
-                <button id="btn-cerrar-carrito" type="button" class="text-slate-500 hover:text-red-500 text-lg font-bold cursor-pointer">✕</button>
+            class="pointer-events-auto fixed top-0 right-0 h-full w-full sm:w-96 glass-panel border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 z-50 flex flex-col backdrop-blur-2xl">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">🛒</span>
+                    <h2 class="text-sm font-extrabold text-white uppercase tracking-widest">Tu Carrito</h2>
+                </div>
+                <button id="btn-cerrar-carrito" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center border border-white/10">✕</button>
             </div>
             <div id="lista-carrito" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3"></div>
-            <div class="p-4 border-t border-slate-900 space-y-3">
+            <div class="p-5 border-t border-white/10 space-y-4 bg-black/20">
                 <div class="flex justify-between items-center text-sm">
-                    <span class="font-black text-slate-300 uppercase tracking-wider">Total:</span>
-                    <span id="total-carrito" class="text-xl font-black text-amber-400">$0.00</span>
+                    <span class="font-bold text-slate-400 uppercase tracking-wider text-xs">Total a pagar:</span>
+                    <span id="total-carrito" class="text-2xl font-black text-transparent bg-clip-text bg-linear-to-r from-purple-200 via-purple-300 to-white">$0.00</span>
                 </div>
                 <button id="btn-ir-checkout" type="button"
-                    class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-none text-xs uppercase tracking-widest transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                    class="w-full btn-purple-primary py-3.5 text-xs font-black uppercase tracking-widest transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-lg shadow-purple-900/30">
                     Ir a Pagar
                 </button>
             </div>
@@ -57,22 +60,25 @@ export function CarritoFlotante() {
 
         if (items.length === 0) {
             listaCarrito.innerHTML = `
-                <p class="text-center text-slate-600 text-xs uppercase font-black tracking-widest py-10">Tu carrito está vacío</p>
+                <div class="text-center py-12 text-slate-500 space-y-2">
+                    <div class="text-3xl opacity-50">🛍️</div>
+                    <p class="text-xs uppercase font-bold tracking-widest">Tu carrito está vacío</p>
+                </div>
             `;
         } else {
             items.forEach((item) => {
                 const fila = document.createElement('div');
-                fila.className = 'bg-slate-900/40 border border-slate-900 p-3 flex items-center justify-between gap-2';
+                fila.className = 'glass-card border border-white/10 p-3.5 rounded-2xl flex items-center justify-between gap-3 hover:border-purple-500/30 transition-all';
                 fila.innerHTML = `
                     <div class="min-w-0 flex-1">
-                        <p class="text-xs font-black text-white uppercase truncate">${item.nombre}</p>
-                        <p class="text-[10px] text-red-500 font-bold">$${item.precio.toFixed(2)} c/u</p>
+                        <p class="text-xs font-bold text-white uppercase truncate">${item.nombre}</p>
+                        <p class="text-[11px] text-purple-300 font-semibold">$${item.precio.toFixed(2)} c/u</p>
                     </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button data-accion="restar" class="h-6 w-6 bg-slate-800 hover:bg-slate-700 text-white font-black text-xs cursor-pointer">−</button>
-                        <span class="w-6 text-center text-xs font-mono font-bold text-amber-400">${item.cantidad}</span>
-                        <button data-accion="sumar" class="h-6 w-6 bg-slate-800 hover:bg-slate-700 text-white font-black text-xs cursor-pointer">+</button>
-                        <button data-accion="eliminar" class="ml-1 text-slate-500 hover:text-red-500 text-xs font-bold cursor-pointer">✕</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button data-accion="restar" class="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black text-xs transition-colors cursor-pointer flex items-center justify-center">−</button>
+                        <span class="w-6 text-center text-xs font-mono font-bold text-purple-200">${item.cantidad}</span>
+                        <button data-accion="sumar" class="h-7 w-7 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-black text-xs transition-colors cursor-pointer flex items-center justify-center">+</button>
+                        <button data-accion="eliminar" class="ml-1 text-slate-500 hover:text-rose-400 text-xs font-bold transition-colors cursor-pointer p-1">✕</button>
                     </div>
                 `;
                 fila.querySelector('[data-accion="restar"]').addEventListener('click', () =>
@@ -102,9 +108,6 @@ export function CarritoFlotante() {
         }
     }
 
-    // Nota: al remontarse este widget en cada navegación (el contenedor de la vista se destruye),
-    // la suscripción anterior queda huérfana pero deja de recibir notificaciones porque el nodo
-    // ya no está en el DOM; no genera fugas de memoria relevantes en el ciclo de vida de esta SPA.
     suscribir(render);
     render();
 

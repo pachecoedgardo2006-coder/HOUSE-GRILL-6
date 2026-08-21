@@ -1,74 +1,77 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full bg-slate-950 select-none">
+<html lang="es" class="h-full select-none">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>House Grill 6 - Panel de Control Interno</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- El archivo CSS de Tailwind se procesará mediante Vite -->
     <link rel="stylesheet" href="/src/style.css">
-    <style>
-        /* Scrollbar personalizado estético para conservar la inmersión de House Grill */
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #020617; 
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #991b1b; /* Rojo quemado para el scroll */
-            border-radius: 9999px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #dc2626; 
-        }
-    </style>
 </head>
-<body class="h-full bg-slate-950 text-slate-100 antialiased flex overflow-hidden">
+<body class="h-full text-slate-100 antialiased flex overflow-hidden relative">
 
-    <!-- SIDEBAR FIJO CON ESTÉTICA HOUSE GRILL 6 -->
-    <aside class="w-64 bg-slate-950 text-slate-400 flex flex-col justify-between border-r border-slate-900 shrink-0" id="sidebar">
+    <!-- SIDEBAR FIJO CON ESTÉTICA DARK PREMIUM / SOFT GLASSMORPHISM -->
+    <aside class="w-72 flex flex-col justify-between shrink-0 m-4 rounded-3xl glass-panel relative z-10 border border-white/10 overflow-hidden" id="sidebar">
         <div>
             <!-- Header / Logo Extraído del Anuncio -->
-            <div class="p-6 border-b border-slate-900/60 flex items-center gap-3">
-                <div class="h-9 w-9 bg-linear-to-br from-red-600 to-amber-500 rounded-xl flex items-center justify-center shadow-lg shadow-red-950/50 text-lg">
+            <div class="p-6 border-b border-white/5 flex items-center gap-3.5">
+                <div class="h-11 w-11 rounded-2xl flex items-center justify-center text-xl shadow-lg shadow-purple-950/50 relative overflow-hidden group border border-purple-400/30" style="background: linear-gradient(135deg, #a56abd 0%, #6e3482 100%);">
+                    <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     🔥
                 </div>
                 <div>
-                    <h1 class="font-black text-sm tracking-tighter text-white uppercase leading-tight">House Grill 6</h1>
-                    <p class="text-[10px] text-red-500 font-bold uppercase tracking-widest">Panel de Control</p>
+                    <h1 class="font-extrabold text-base tracking-tight uppercase leading-tight bg-linear-to-r from-white via-slate-100 to-purple-200 bg-clip-text text-transparent">House Grill 6</h1>
+                    <p class="text-[11px] text-purple-400 font-semibold tracking-wider uppercase">Panel de Control</p>
                 </div>
             </div>
 
             <!-- Navegación Conectada con tu Router hashchange -->
-            <nav class="p-4 space-y-1.5" id="sidebar-nav">
-                <button data-view="estadisticas" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all duration-200 text-slate-400 hover:bg-slate-900/60 hover:text-white cursor-pointer group">
-                    <span class="text-base transition-transform group-hover:scale-110">📊</span> 
+            <nav class="p-4 space-y-2" id="sidebar-nav">
+                <button data-view="estadisticas" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold transition-all duration-300 text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer group border border-transparent hover:border-white/5">
+                    <span class="text-lg transition-transform duration-300 group-hover:scale-110">📊</span> 
                     <span>Estadísticas</span>
                 </button>
-                <button data-view="pedidos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all duration-200 text-slate-400 hover:bg-slate-900/60 hover:text-white cursor-pointer group">
-                    <span class="text-base transition-transform group-hover:scale-110">📝</span> 
+                <button data-view="pedidos" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold transition-all duration-300 text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer group border border-transparent hover:border-white/5">
+                    <span class="text-lg transition-transform duration-300 group-hover:scale-110">📝</span> 
                     <span>Pedidos</span>
                 </button>
-                <button data-view="historial" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all duration-200 text-slate-400 hover:bg-slate-900/60 hover:text-white cursor-pointer group">
-                    <span class="text-base transition-transform group-hover:scale-110">⏳</span> 
+                <button data-view="historial" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold transition-all duration-300 text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer group border border-transparent hover:border-white/5">
+                    <span class="text-lg transition-transform duration-300 group-hover:scale-110">⏳</span> 
                     <span>Historial</span>
                 </button>
-                <button data-view="inventario" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-semibold transition-all duration-200 text-slate-400 hover:bg-slate-900/60 hover:text-white cursor-pointer group">
-                    <span class="text-base transition-transform group-hover:scale-110">📦</span> 
+                <button data-view="inventario" class="nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold transition-all duration-300 text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer group border border-transparent hover:border-white/5">
+                    <span class="text-lg transition-transform duration-300 group-hover:scale-110">📦</span> 
                     <span>Inventario</span>
                 </button>
             </nav>
         </div>
 
+        <!-- Utility Card Integrada -->
+        <div class="px-4 py-2">
+            <div class="p-4 rounded-2xl bg-linear-to-b from-purple-900/30 to-purple-950/40 border border-purple-500/20 backdrop-blur-md relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl pointer-events-none"></div>
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-purple-200">Sistema Activo</span>
+                </div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">Interledger Open Payments & PostgreSQL Conectados.</p>
+            </div>
+        </div>
+
         <!-- Footer Sidebar -->
-        <div class="p-4 border-t border-slate-900 text-[10px] font-mono text-red-600/60 text-center uppercase tracking-widest bg-slate-950/40">
-            <button onclick="sessionStorage.removeItem('token'); window.location.hash = '#login'; window.location.reload();" class="hover:text-white transition">Cerrar Sesión</button>
+        <div class="p-4 border-t border-white/5 text-xs text-center">
+            <button onclick="sessionStorage.removeItem('token'); window.location.hash = '#login'; window.location.reload();" class="w-full py-2.5 px-4 rounded-xl text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 transition-all duration-200 font-medium flex items-center justify-center gap-2 border border-transparent hover:border-rose-500/20">
+                <span>🚪</span>
+                <span>Cerrar Sesión</span>
+            </button>
         </div>
     </aside>
 
-    <!-- CONTENEDOR PRINCIPAL DINÁMICO (Ajustado a bg-slate-950) -->
-    <main id="app" class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-slate-950 p-8 custom-scrollbar">
+    <!-- CONTENEDOR PRINCIPAL DINÁMICO -->
+    <main id="app" class="flex-1 flex flex-col min-w-0 overflow-y-auto p-6 md:p-8 custom-scrollbar relative z-10">
         <!-- El contenido modular de las vistas se inyectará aquí mediante main.js de forma limpia -->
     </main>
 

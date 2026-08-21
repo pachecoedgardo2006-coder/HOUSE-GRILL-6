@@ -9,26 +9,25 @@ export function showToast(message, type = 'success') {
 
     const toast = document.createElement('div');
     toast.className = `
-        pointer-events-auto min-w-[280px] max-w-sm px-4 py-3 rounded-xl shadow-2xl 
-        border backdrop-blur-md flex items-center justify-between gap-3
+        pointer-events-auto min-w-[280px] max-w-sm px-4 py-3.5 rounded-2xl shadow-2xl 
+        border glass-panel backdrop-blur-2xl flex items-center justify-between gap-3
         transform translate-y-4 opacity-0 transition-all duration-300 ease-out
     `;
 
-    // Estilos alineados con la identidad gráfica rústica y oscura de House Grill 6
     if (type === 'success') {
-        toast.classList.add('bg-slate-950/90', 'border-red-500/30', 'text-amber-400');
+        toast.classList.add('border-purple-500/40', 'text-purple-200');
     } else if (type === 'error') {
-        toast.classList.add('bg-slate-950/90', 'border-red-600/40', 'text-red-500');
+        toast.classList.add('border-rose-500/40', 'text-rose-300');
     } else {
-        toast.classList.add('bg-slate-950/90', 'border-slate-800', 'text-slate-300');
+        toast.classList.add('border-white/10', 'text-slate-200');
     }
 
     toast.innerHTML = `
-        <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider">
-            <span>${type === 'success' ? '🔥' : type === 'error' ? '❌' : 'ℹ️'}</span>
+        <div class="flex items-center gap-2.5 font-bold text-xs uppercase tracking-wider">
+            <span class="text-sm">${type === 'success' ? '🔥' : type === 'error' ? '❌' : 'ℹ️'}</span>
             <p>${message}</p>
         </div>
-        <button class="text-slate-500 hover:text-white text-xs font-bold focus:outline-none cursor-pointer">✕</button>
+        <button class="text-slate-400 hover:text-white text-xs font-bold focus:outline-none cursor-pointer p-1">✕</button>
     `;
 
     toast.querySelector('button').addEventListener('click', () => {

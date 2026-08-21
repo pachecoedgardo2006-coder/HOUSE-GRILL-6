@@ -22,13 +22,14 @@ export function CardMetrica({ titulo, valor, icono, color, bgIcono }) {
     }
 
     const card = document.createElement('div');
-    card.className = 'bg-linear-to-br from-slate-950 to-slate-900 border border-slate-900/80 hover:border-red-900/30 rounded-2xl p-6 shadow-md transition-all flex items-center justify-between min-w-0';
+    card.className = 'glass-card border border-white/10 hover:border-purple-500/40 rounded-2xl p-5 shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-between min-w-0 group relative overflow-hidden';
     card.innerHTML = `
-        <div class="min-w-0 flex-1 pr-3">
+        <div class="absolute -right-8 -top-8 w-20 h-20 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="min-w-0 flex-1 pr-3 relative z-10">
             <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate">${titulo}</p>
-            <h3 class="text-2xl font-black ${color} mt-2 tracking-tight truncate">${valorDisplay}</h3>
+            <h3 class="text-2xl font-black ${color} mt-1.5 tracking-tight truncate">${valorDisplay}</h3>
         </div>
-        <span class="text-2xl ${bgIcono} p-3 rounded-xl border shrink-0 transition-transform hover:scale-105">${icono}</span>
+        <span class="text-2xl ${bgIcono} p-3 rounded-2xl border shrink-0 transition-transform duration-300 group-hover:scale-110 shadow-inner relative z-10">${icono}</span>
     `;
     return card;
 }

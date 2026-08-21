@@ -29,7 +29,7 @@ function esRutaPublica(hash) {
 /**
  * Orquestador de navegación asíncrona SPA con soporte de URL (Hash)
  */
-async function router() {
+async function router() { 
     const appContainer = document.getElementById('app');
     if (!appContainer) return;
 
@@ -69,8 +69,9 @@ async function router() {
     try {
         // Renderizamos un esqueleto de carga temporal rápido y limpio en el DOM principal
         appContainer.innerHTML = `
-            <div class="flex items-center justify-center min-h-[50vh] bg-slate-950 text-red-500 text-xs font-black tracking-widest animate-pulse uppercase">
-                🔥 Calentando los motores de la parrilla...
+            <div class="flex flex-col items-center justify-center min-h-[50vh] text-purple-300 gap-3 animate-pulse">
+                <div class="w-10 h-10 border-2 border-purple-500/20 border-t-purple-400 rounded-full animate-spin shadow-[0_0_15px_rgba(165,106,189,0.3)]"></div>
+                <span class="text-xs font-semibold tracking-wider text-purple-200/80">🔥 Encendiendo parrilla...</span>
             </div>
         `;
 
@@ -88,7 +89,7 @@ async function router() {
     } catch (error) {
         console.error(`Error crítico cargando la vista [${currentHash}]:`, error);
         appContainer.innerHTML = `
-            <div class="p-6 bg-red-950/20 border border-red-900 rounded-xl text-red-500 text-center font-bold text-xs uppercase tracking-wider max-w-xl mx-auto mt-12">
+            <div class="p-6 glass-card border border-red-500/30 bg-red-950/20 rounded-2xl text-red-400 text-center font-medium text-xs tracking-wide max-w-xl mx-auto mt-12 shadow-2xl backdrop-blur-xl">
                 ⚠️ Error de enlace o conectividad con el servidor de comanda.
             </div>
         `;
@@ -105,12 +106,12 @@ function actualizarSidebar(activeHash) {
     
     document.querySelectorAll('#sidebar-nav .nav-btn').forEach(btn => {
         if (btn.getAttribute('data-view') === viewName) {
-            // Sincronización cambiada al color Rojo Fuego de control para la pestaña activa
-            btn.classList.add('bg-slate-900', 'text-white', 'font-bold', 'border-l-4', 'border-red-600');
-            btn.classList.remove('text-slate-400', 'hover:bg-slate-900/60');
+            // Sincronización ajustada al diseño Dark Premium Púrpura mediante la clase .active y estilos Neón
+            btn.classList.add('active');
+            btn.classList.remove('text-slate-400', 'hover:bg-white/5');
         } else {
-            btn.classList.remove('bg-slate-900', 'text-white', 'font-bold', 'border-l-4', 'border-red-600');
-            btn.classList.add('text-slate-400', 'hover:bg-slate-900/60');
+            btn.classList.remove('active');
+            btn.classList.add('text-slate-400', 'hover:bg-white/5');
         }
     });
 }

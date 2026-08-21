@@ -8,7 +8,11 @@ dist/
 frontend/dist/
 
 # Base de datos SQLite local (No subir datos operativos ni de prueba del local)
+*.sqlite
+*.sqlite-journal
+*.db
 backend/data/restaurante.db
+backend/local_database.sqlite
 
 # Archivos del sistema operativo y editores
 .DS_Store

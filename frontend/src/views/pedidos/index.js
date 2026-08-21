@@ -8,21 +8,37 @@ export async function renderPedidos() {
     container.className = 'space-y-6 w-full max-w-7xl mx-auto px-4';
 
     container.innerHTML = `
-        <header class="border-b border-slate-900 pb-4">
-            <h1 class="text-3xl font-black tracking-tighter text-white uppercase">Gestión de Pedidos</h1>
-            <p class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">Comandero interno y monitoreo de brasas en tiempo real.</p>
+        <header class="glass-panel p-6 md:p-8 rounded-3xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div>
+                <span class="px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-purple-300 bg-purple-500/10 border border-purple-500/20 rounded-full inline-block mb-2">Módulo Operativo</span>
+                <h1 class="text-3xl font-extrabold tracking-tight text-transparent uppercase bg-linear-to-r from-white via-slate-100 to-purple-200 bg-clip-text">Gestión de Pedidos</h1>
+                <p class="text-xs text-slate-400 mt-1 font-semibold uppercase tracking-wider">Comandero interno y monitoreo de brasas en tiempo real.</p>
+            </div>
+            <div class="flex items-center gap-2 glass-panel px-4 py-2 rounded-2xl border border-white/10 shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-ping"></span>
+                <span class="text-xs font-bold text-slate-200 uppercase tracking-wider">Parrilla Activa</span>
+            </div>
         </header> 
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <!-- Sección de Despacho (Formulario) -->
-            <section class="lg:col-span-5 bg-slate-950 border border-slate-900 rounded-none p-5 shadow-2xl">
-                <h2 class="text-sm font-black mb-5 text-rojo-fuego uppercase tracking-widest flex items-center gap-2"> CREACIÓN DE PEDIDOS
-                </h2>
+            <section class="lg:col-span-5 glass-panel border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                    <h2 class="text-sm font-extrabold text-purple-200 uppercase tracking-wider flex items-center gap-2">
+                        CREACIÓN DE PEDIDOS
+                    </h2>
+                </div>
                 <div id="form-slot"></div>
             </section>
-        <!-- Sección de Monitoreo Activo (Tarjetas) -->
+
+            <!-- Sección de Monitoreo Activo (Tarjetas) -->
             <section class="lg:col-span-7 space-y-4">
-                <h2 class="text-sm font-black text-mostaza-caliente uppercase tracking-widest flex items-center gap-2"> Monitoreo en Línea (Cocina)
-                </h2>
+                <div class="flex items-center justify-between px-2">
+                    <h2 class="text-sm font-extrabold text-purple-200 uppercase tracking-wider flex items-center gap-2">
+                        Monitoreo en Línea (Cocina)
+                    </h2>
+                </div>
                 <div id="contenedor-tarjetas" class="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-max items-start"></div>
             </section>
         </div>
@@ -74,7 +90,7 @@ export async function renderPedidos() {
 
             if (activos.length === 0) {
                 tarjetasContainer.innerHTML = `
-                    <div class="col-span-full text-center py-16 border-2 border-dashed border-slate-900 rounded-none text-slate-600 text-xs uppercase font-black tracking-widest">
+                    <div class="col-span-full text-center py-16 glass-panel rounded-3xl border border-dashed border-white/10 text-slate-400 text-xs uppercase font-black tracking-widest">
                         Parrilla vacía. No hay pedidos activos.
                     </div>
                 `;
