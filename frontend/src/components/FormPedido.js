@@ -3,7 +3,7 @@ import { showToast } from './Toast.js';
 export function FormPedido({ productosDisponibles, onGuardarPedido }) {
     const form = document.createElement('form');
     form.id = 'form-pedido';
-    form.className = 'space-y-5';
+    form.className = 'space-y-5 w-full min-w-0';
     form.setAttribute('autocomplete', 'off'); 
 
     let productosSeleccionados = [];
@@ -11,9 +11,10 @@ export function FormPedido({ productosDisponibles, onGuardarPedido }) {
     function render() {
         form.innerHTML = `
             <!-- Datos del Residente -->
-            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10">
-                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>📍</span> Datos de Entrega
+            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10 min-w-0">
+                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    Datos de Entrega
                 </p>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-300 mb-1.5 uppercase">Nombre del Residente *</label>
@@ -36,12 +37,13 @@ export function FormPedido({ productosDisponibles, onGuardarPedido }) {
             </div>
 
             <!-- Selector de Productos -->
-            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10">
-                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🍔</span> Selección de Combos
+            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10 min-w-0">
+                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                    Selección de Combos
                 </p>
-                <div class="flex gap-2">
-                    <select id="select-producto" class="flex-1 glass-input px-3.5 py-2.5 text-xs font-semibold focus:outline-none text-slate-200">
+                <div class="flex items-center gap-2 min-w-0 w-full">
+                    <select id="select-producto" class="flex-1 min-w-0 w-full glass-input px-3.5 py-2.5 text-xs font-semibold focus:outline-none text-slate-200 truncate cursor-pointer bg-slate-900">
                         <option value="" class="bg-slate-900 text-slate-300">-- Seleccionar Combo/Plato --</option>
                         ${productosDisponibles.map(p => `
                             <option value="${p.id}" class="bg-slate-900 text-white" ${p.stock <= 0 ? 'disabled class="text-rose-400 font-bold bg-slate-900"' : ''}>
@@ -49,11 +51,11 @@ export function FormPedido({ productosDisponibles, onGuardarPedido }) {
                             </option>
                         `).join('')}
                     </select>
-                    <button type="button" id="btn-agregar-prod" class="btn-purple-primary text-white font-black px-4 py-2.5 rounded-xl text-sm transition-all flex items-center justify-center shrink-0 cursor-pointer">
+                    <button type="button" id="btn-agregar-prod" class="btn-purple-primary text-white font-black px-4 py-2.5 rounded-xl text-sm transition-all flex items-center justify-center shrink-0 cursor-pointer shadow-md">
                         ＋
                     </button>
                 </div>
-                <div id="lista-items" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar"></div>
+                <div id="lista-items" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar min-w-0"></div>
                 <div class="flex justify-between items-center pt-3 border-t border-white/10 text-xs">
                     <span class="font-bold text-slate-300 uppercase tracking-wider">Total Comanda:</span>
                     <span class="text-lg font-black text-transparent bg-clip-text bg-linear-to-r from-purple-200 to-white" id="label-total">$0.00</span>
@@ -61,9 +63,10 @@ export function FormPedido({ productosDisponibles, onGuardarPedido }) {
             </div>
 
             <!-- Logística de Pago -->
-            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10">
-                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-                    <span>💳</span> Método de Pago y Logística
+            <div class="space-y-3 bg-white/5 p-4 rounded-2xl border border-white/10 min-w-0">
+                <p class="text-xs font-extrabold text-purple-300 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+                    Método de Pago y Logística
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>

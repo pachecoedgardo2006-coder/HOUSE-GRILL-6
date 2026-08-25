@@ -29,7 +29,7 @@ export function CardMetrica({ titulo, valor, icono, color, bgIcono }) {
             <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate">${titulo}</p>
             <h3 class="text-2xl font-black ${color} mt-1.5 tracking-tight truncate">${valorDisplay}</h3>
         </div>
-        <span class="text-2xl ${bgIcono} p-3 rounded-2xl border shrink-0 transition-transform duration-300 group-hover:scale-110 shadow-inner relative z-10">${icono}</span>
+        <span class="${bgIcono} p-3 rounded-2xl border shrink-0 transition-transform duration-300 group-hover:scale-110 shadow-inner relative z-10 inline-flex items-center justify-center">${icono}</span>
     `;
     return card;
 }

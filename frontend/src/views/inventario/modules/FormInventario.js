@@ -5,7 +5,8 @@ export function FormInventario({ onGuardar, onCancelarEdicion }) {
     container.innerHTML = `
         <div class="border-b border-white/5 pb-4">
             <h2 id="form-titulo" class="text-base font-bold text-purple-300 tracking-wide flex items-center gap-2">
-                <span class="text-purple-400">📦</span> Agregar Nuevo Producto
+                <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                Agregar Nuevo Producto
             </h2>
             <p class="text-xs text-slate-400 font-normal mt-1">Introduce un nuevo plato al menú o ingrediente base.</p>
         </div>
@@ -57,7 +58,7 @@ export function FormInventario({ onGuardar, onCancelarEdicion }) {
 
     // Método expuesto para activar el modo de edición desde la vista externa
     container.cargarProductoParaEdicion = (producto) => {
-        formTitulo.innerHTML = `<span class="text-amber-400">✏️</span> Modificar Producto`;
+        formTitulo.innerHTML = `<svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg> Modificar Producto`;
         formTitulo.className = 'text-base font-bold text-amber-300 tracking-wide flex items-center gap-2';
         btnCancelar.classList.remove('hidden');
 
@@ -70,7 +71,7 @@ export function FormInventario({ onGuardar, onCancelarEdicion }) {
 
     // Método expuesto para limpiar el formulario y volver al modo Agregar
     container.resetearFormulario = () => {
-        formTitulo.innerHTML = `<span class="text-purple-400">📦</span> Agregar Nuevo Producto`;
+        formTitulo.innerHTML = `<svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> Agregar Nuevo Producto`;
         formTitulo.className = 'text-base font-bold text-purple-300 tracking-wide flex items-center gap-2';
         btnCancelar.classList.add('hidden');
         form.reset();

@@ -53,7 +53,7 @@ export async function renderCarrito() {
             piePagina.classList.add('hidden');
             lista.innerHTML = `
                 <div class="glass-panel text-center py-16 rounded-3xl border border-dashed border-white/10 text-slate-400 text-xs uppercase font-bold tracking-widest space-y-3">
-                    <div class="text-3xl opacity-60">🛒</div>
+                    <svg class="w-12 h-12 mx-auto text-slate-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
                     <p>Tu carrito está vacío.</p>
                     <a href="#/menu" class="inline-block mt-2 text-purple-300 hover:text-purple-200 underline font-semibold normal-case text-sm">
                         Explorar el menú y agregar productos

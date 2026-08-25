@@ -12,7 +12,7 @@ export function CarritoFlotante() {
     wrapper.innerHTML = `
         <button id="btn-carrito-flotante" type="button"
             class="pointer-events-auto fixed bottom-6 right-6 btn-purple-primary h-14 w-14 rounded-2xl shadow-xl shadow-purple-950/50 flex items-center justify-center text-xl transition-all hover:scale-105 active:scale-95 cursor-pointer z-40 border border-purple-400/30">
-            🛒
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
             <span id="badge-carrito" class="flex absolute -top-2 -right-2 bg-linear-to-r from-purple-500 to-indigo-500 text-white text-[10px] font-black rounded-full h-5 w-5 items-center justify-center shadow-lg border border-white/20"></span>
         </button>
 
@@ -20,7 +20,7 @@ export function CarritoFlotante() {
             class="pointer-events-auto fixed top-0 right-0 h-full w-full sm:w-96 glass-panel border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 z-50 flex flex-col backdrop-blur-2xl">
             <div class="p-5 border-b border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <span class="text-base">🛒</span>
+                    <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
                     <h2 class="text-sm font-extrabold text-white uppercase tracking-widest">Tu Carrito</h2>
                 </div>
                 <button id="btn-cerrar-carrito" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center border border-white/10">✕</button>
@@ -61,7 +61,7 @@ export function CarritoFlotante() {
         if (items.length === 0) {
             listaCarrito.innerHTML = `
                 <div class="text-center py-12 text-slate-500 space-y-2">
-                    <div class="text-3xl opacity-50">🛍️</div>
+                    <svg class="w-10 h-10 mx-auto text-slate-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     <p class="text-xs uppercase font-bold tracking-widest">Tu carrito está vacío</p>
                 </div>
             `;

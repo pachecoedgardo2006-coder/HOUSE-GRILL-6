@@ -28,7 +28,7 @@ export async function renderCheckout() {
         </header>
 
         <div id="aviso-carrito-vacio" class="hidden glass-panel text-center py-16 rounded-3xl border border-dashed border-white/10 text-slate-400 text-xs uppercase font-bold tracking-widest space-y-3">
-            <div class="text-3xl opacity-60">🛒</div>
+            <svg class="w-12 h-12 mx-auto text-slate-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
             <p>Tu carrito está vacío.</p>
             <a href="#/menu" class="inline-block mt-2 text-purple-300 hover:text-purple-200 underline font-semibold normal-case text-sm">
                 Explorar el menú
@@ -39,7 +39,8 @@ export async function renderCheckout() {
             <section class="lg:col-span-7 glass-panel border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
                 <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
                     <h2 class="text-sm font-extrabold text-purple-200 uppercase tracking-wider flex items-center gap-2">
-                        <span>📍</span> Datos de Entrega
+                        <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Datos de Entrega
                     </h2>
                 </div>
                 <form id="form-checkout" class="space-y-4" autocomplete="off">
@@ -74,7 +75,8 @@ export async function renderCheckout() {
 
             <section class="lg:col-span-5 glass-card border border-white/10 rounded-3xl p-6 space-y-4">
                 <h2 class="text-sm font-extrabold text-purple-200 uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-white/10">
-                    <span>🧾</span> Resumen del Pedido
+                    <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Resumen del Pedido
                 </h2>
                 <div id="resumen-items" class="space-y-2.5 max-h-64 overflow-y-auto custom-scrollbar pr-1"></div>
                 <div class="flex justify-between items-center pt-3 border-t border-white/10 text-sm">

@@ -22,9 +22,15 @@ export function showToast(message, type = 'success') {
         toast.classList.add('border-white/10', 'text-slate-200');
     }
 
+    const iconSvg = type === 'success' 
+        ? `<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : type === 'error'
+        ? `<svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+        : `<svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+
     toast.innerHTML = `
         <div class="flex items-center gap-2.5 font-bold text-xs uppercase tracking-wider">
-            <span class="text-sm">${type === 'success' ? '🔥' : type === 'error' ? '❌' : 'ℹ️'}</span>
+            ${iconSvg}
             <p>${message}</p>
         </div>
         <button class="text-slate-400 hover:text-white text-xs font-bold focus:outline-none cursor-pointer p-1">✕</button>

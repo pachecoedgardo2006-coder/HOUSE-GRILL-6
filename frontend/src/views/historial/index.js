@@ -34,7 +34,8 @@ export async function renderHistorial() {
             <div class="p-5 border-b border-white/5 flex flex-col xl:flex-row gap-4 justify-between items-stretch xl:items-center bg-white/1">
                 <div class="flex items-center justify-between sm:justify-start gap-3">
                     <h2 class="text-sm font-bold text-purple-300 tracking-wide flex items-center gap-2">
-                        <span>📜</span> Órdenes Archivadas
+                        <svg class="w-4 h-4 text-purple-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Órdenes Archivadas
                     </h2>
                     <span id="contador-historial" class="text-xs font-mono bg-purple-950/50 px-3 py-1 text-purple-200 border border-purple-500/20 rounded-full font-bold shadow-inner">0 PEDIDOS</span>
                 </div>
@@ -187,7 +188,7 @@ export async function renderHistorial() {
             renderizarPagina();
         } catch (error) {
             showToast('Error al cargar la bitácora.', 'error');
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-red-400 text-xs font-bold tracking-wider">⚠️ Fallo de comunicación.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-red-400 text-xs font-bold tracking-wider">Fallo de comunicación.</td></tr>`;
         }
     }
 

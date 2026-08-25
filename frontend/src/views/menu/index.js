@@ -59,7 +59,7 @@ export async function renderMenu() {
                 <button type="button"
                     class="btn-purple-primary text-xs py-2.5 px-4 font-bold tracking-wide flex items-center gap-2 cursor-pointer uppercase">
                     <span>Agregar</span>
-                    <span class="text-sm">🛒</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
                 </button>
             </div>
         `;
@@ -72,8 +72,8 @@ export async function renderMenu() {
 
     async function cargarProductos() {
         grid.innerHTML = `
-            <div class="col-span-full text-center py-20 glass-panel rounded-3xl border border-white/10">
-                <div class="inline-block animate-spin text-2xl mb-3">🔥</div>
+            <div class="col-span-full text-center py-20 glass-panel rounded-3xl border border-white/10 flex flex-col items-center justify-center gap-3">
+                <div class="w-8 h-8 border-2 border-purple-500/20 border-t-purple-400 rounded-full animate-spin"></div>
                 <p class="text-slate-400 text-xs font-semibold uppercase tracking-widest">Cargando el menú...</p>
             </div>
         `;
@@ -98,7 +98,7 @@ export async function renderMenu() {
         } catch (error) {
             grid.innerHTML = `
                 <div class="col-span-full p-6 glass-panel border border-rose-500/30 bg-rose-500/10 rounded-3xl text-rose-300 text-center font-semibold text-xs uppercase tracking-wider">
-                    ⚠️ No se pudo cargar el menú. Intenta de nuevo más tarde.
+                    No se pudo cargar el menú. Intenta de nuevo más tarde.
                 </div>
             `;
         }

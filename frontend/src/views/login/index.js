@@ -11,11 +11,10 @@ export async function renderLogin() {
             <div class="absolute -left-16 -bottom-16 w-36 h-36 bg-purple-700/10 rounded-full blur-2xl pointer-events-none"></div>
 
             <header class="mb-8 text-center relative z-10">
-                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4 text-2xl shadow-lg border border-purple-400/30" style="background: linear-gradient(135deg, #a56abd 0%, #6e3482 100%);">
-                    🔥
-                </div>
-                <h1 class="text-3xl font-black tracking-tight uppercase bg-linear-to-r from-white via-slate-100 to-purple-200 bg-clip-text text-transparent">HOUSE GRILL 6</h1>
-                <p class="text-xs text-purple-300 mt-2 font-bold uppercase tracking-widest">Acceso Administrativo</p>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight uppercase bg-linear-to-r from-white via-purple-100 to-purple-300 bg-clip-text text-transparent">
+                    House Grill 6
+                </h1>
+                <p class="text-xs text-purple-300/80 mt-2 font-bold uppercase tracking-widest">Acceso Administrativo</p>
             </header>
 
             <form id="login-form" class="space-y-4 relative z-10">

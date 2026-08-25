@@ -10,8 +10,8 @@ export function PublicHeader({ activo } = {}) {
     header.innerHTML = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#/menu" class="flex items-center gap-3 group">
-                <div class="h-10 w-10 rounded-2xl flex items-center justify-center shadow-lg border border-purple-400/30 text-lg transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, #a56abd 0%, #6e3482 100%);">
-                    🔥
+                <div class="h-10 w-10 rounded-2xl flex items-center justify-center shadow-lg border border-purple-400/30 text-xs font-black text-white tracking-wider transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, #a56abd 0%, #6e3482 100%);">
+                    HG
                 </div>
                 <div>
                     <h1 class="font-black text-sm tracking-tight  uppercase leading-tight bg-linear-to-r from-white via-slate-100 to-purple-200 bg-clip-text text-transparent">House Grill 6</h1>

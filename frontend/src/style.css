@@ -137,7 +137,8 @@ body::after {
   box-shadow: 0 0 10px #a56abd;
 }
 
-.nav-btn.active span {
+.nav-btn.active span,
+.nav-btn.active svg {
   color: #ffffff;
 }
 
